@@ -1,0 +1,448 @@
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[]
+
+export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: "14.18"
+  }
+  public: {
+    Tables: {
+      audit_log: {
+        Row: {
+          action: string
+          actor_id: string | null
+          actor_name: string | null
+          at: string
+          details: Json | null
+          id: number
+          ip: string | null
+          kind: string
+          target: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id?: string | null
+          actor_name?: string | null
+          at?: string
+          details?: Json | null
+          id?: number
+          ip?: string | null
+          kind?: string
+          target?: string | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string | null
+          actor_name?: string | null
+          at?: string
+          details?: Json | null
+          id?: number
+          ip?: string | null
+          kind?: string
+          target?: string | null
+        }
+        Relationships: []
+      }
+      coupon_redemptions: {
+        Row: {
+          at: string
+          code: string
+          discord_id: string | null
+          id: number
+          token: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          at?: string
+          code: string
+          discord_id?: string | null
+          id?: number
+          token?: string | null
+        }
+        Update: {
+          at?: string
+          code?: string
+          discord_id?: string | null
+          id?: number
+          token?: string | null
+        }
+        Relationships: []
+      }
+      coupons: {
+        Row: {
+          active: boolean
+          code: string
+          created_at: string
+          created_by: string | null
+          expires_at: string | null
+          max_uses: number | null
+          once_per_account: boolean
+          percent: number
+          plans: string
+          uses: number
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          code: string
+          created_at?: string
+          created_by?: string | null
+          expires_at?: string | null
+          max_uses?: number | null
+          once_per_account?: boolean
+          percent: number
+          plans?: string
+          uses?: number
+        }
+        Update: {
+          active?: boolean
+          code?: string
+          created_at?: string
+          created_by?: string | null
+          expires_at?: string | null
+          max_uses?: number | null
+          once_per_account?: boolean
+          percent?: number
+          plans?: string
+          uses?: number
+        }
+        Relationships: []
+      }
+      promotions: {
+        Row: {
+          active: boolean
+          created_at: string
+          created_by: string | null
+          end_notified: boolean
+          ends_at: string | null
+          id: string
+          percent: number
+          plan: string
+          start_notified: boolean
+          starts_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          created_at?: string
+          created_by?: string | null
+          end_notified?: boolean
+          ends_at?: string | null
+          id?: string
+          percent: number
+          plan: string
+          start_notified?: boolean
+          starts_at?: string | null
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          created_by?: string | null
+          end_notified?: boolean
+          ends_at?: string | null
+          id?: string
+          percent?: number
+          plan?: string
+          start_notified?: boolean
+          starts_at?: string | null
+        }
+        Relationships: []
+      }
+      purchases: {
+        Row: {
+          amount_cents: number | null
+          coupon_code: string | null
+          created_by: string | null
+          discord_id: string | null
+          discord_username: string | null
+          expires_at: string | null
+          id: string
+          ign: string | null
+          ign_reset_at: string | null
+          last_seen_at: string | null
+          linked_at: string | null
+          livemode: boolean | null
+          note: string | null
+          plan: string
+          price: string
+          purchased_at: string
+          redeemed_at: string | null
+          redeemed_ign: string | null
+          role_removed_at: string | null
+          source: string
+          stripe_session_id: string | null
+          token: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_cents?: number | null
+          coupon_code?: string | null
+          created_by?: string | null
+          discord_id?: string | null
+          discord_username?: string | null
+          expires_at?: string | null
+          id?: string
+          ign?: string | null
+          ign_reset_at?: string | null
+          last_seen_at?: string | null
+          linked_at?: string | null
+          livemode?: boolean | null
+          note?: string | null
+          plan: string
+          price: string
+          purchased_at?: string
+          redeemed_at?: string | null
+          redeemed_ign?: string | null
+          role_removed_at?: string | null
+          source?: string
+          stripe_session_id?: string | null
+          token: string
+        }
+        Update: {
+          amount_cents?: number | null
+          coupon_code?: string | null
+          created_by?: string | null
+          discord_id?: string | null
+          discord_username?: string | null
+          expires_at?: string | null
+          id?: string
+          ign?: string | null
+          ign_reset_at?: string | null
+          last_seen_at?: string | null
+          linked_at?: string | null
+          livemode?: boolean | null
+          note?: string | null
+          plan?: string
+          price?: string
+          purchased_at?: string
+          redeemed_at?: string | null
+          redeemed_ign?: string | null
+          role_removed_at?: string | null
+          source?: string
+          stripe_session_id?: string | null
+          token?: string
+        }
+        Relationships: []
+      }
+      rate_limits: {
+        Row: {
+          count: number
+          key: string
+          window_start: string
+        }
+        ComputedFields: never
+        Insert: {
+          count?: number
+          key: string
+          window_start: string
+        }
+        Update: {
+          count?: number
+          key?: string
+          window_start?: string
+        }
+        Relationships: []
+      }
+      reviews: {
+        Row: {
+          avatar: string | null
+          created_at: string
+          discord_id: string
+          id: string
+          stars: number
+          status: string
+          text: string
+          updated_at: string
+          username: string
+        }
+        ComputedFields: never
+        Insert: {
+          avatar?: string | null
+          created_at?: string
+          discord_id: string
+          id?: string
+          stars: number
+          status?: string
+          text: string
+          updated_at?: string
+          username: string
+        }
+        Update: {
+          avatar?: string | null
+          created_at?: string
+          discord_id?: string
+          id?: string
+          stars?: number
+          status?: string
+          text?: string
+          updated_at?: string
+          username?: string
+        }
+        Relationships: []
+      }
+      settings: {
+        Row: {
+          key: string
+          updated_at: string
+          value: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          key: string
+          updated_at?: string
+          value: NonNullable<Json>
+        }
+        Update: {
+          key?: string
+          updated_at?: string
+          value?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      coupon_consume: { Args: { p_code: string }; Returns: boolean }
+      rl_hit: { Args: { p_key: string; p_window_sec: number }; Returns: number }
+    }
+    Enums: {
+      [_ in never]: never
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
+}
+
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R
+      }
+      ? R
+      : never
+    : never
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I
+      }
+      ? I
+      : never
+    : never
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U
+      }
+      ? U
+      : never
+    : never
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never) = never,
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+    : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never) = never,
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+    : never
+
+export const Constants = {
+  public: {
+    Enums: {},
+  },
+} as const
